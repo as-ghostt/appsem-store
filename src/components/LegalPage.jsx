@@ -2,12 +2,10 @@ import { Link } from "react-router-dom";
 import { ChevronRight, LifeBuoy } from "lucide-react";
 import Seo from "./Seo";
 import {
-  LEGAL_ADDRESS,
   LEGAL_COUNTRY,
   LEGAL_DOC_VERSION,
   LEGAL_OWNER,
   LEGAL_OWNER_DESCRIPTION,
-  LEGAL_TAX_ID,
   LEGAL_UPDATED,
   SUPPORT_EMAIL,
   SUPPORT_EMAIL_HREF
@@ -18,47 +16,21 @@ export const LEGAL_DOC_LINKS = [
   { to: "/privacy", label: "Privacidad" },
   { to: "/cookies", label: "Cookies" },
   { to: "/terms", label: "Términos" },
-  { to: "/libro-de-reclamaciones", label: "Reclamaciones" },
   { to: "/seguridad", label: "Seguridad" }
 ];
 
 /**
- * Identificación del titular. Si el RUC o el domicilio no están configurados,
- * se indica de forma transparente que se facilitan por escrito.
+ * Identificación del titular: nombre comercial, país y correo de contacto.
+ * No se publican RUC ni domicilio: Google Play no los exige para publicar una
+ * app y esta web no vende bienes ni servicios, solo informa y enlaza a Play.
  */
-export function LegalOwnerDetails() {
-  const hasTaxId = Boolean(LEGAL_TAX_ID);
-  const hasAddress = Boolean(LEGAL_ADDRESS);
-
+export function LegalIdentity() {
   return (
-    <>
-      <p>
-        <strong>Titular:</strong> {LEGAL_OWNER}, {LEGAL_OWNER_DESCRIPTION}.
-      </p>
-      {hasTaxId || hasAddress ? (
-        <p>
-          {hasTaxId ? (
-            <>
-              <strong>RUC:</strong> {LEGAL_TAX_ID}.{" "}
-            </>
-          ) : null}
-          {hasAddress ? (
-            <>
-              <strong>Domicilio:</strong> {LEGAL_ADDRESS}, {LEGAL_COUNTRY}.
-            </>
-          ) : null}
-        </p>
-      ) : (
-        <p className="legal-note">
-          Los datos de identificación formal (RUC y domicilio) se facilitan por escrito a cualquier
-          persona o autoridad que los solicite al correo oficial de contacto.
-        </p>
-      )}
-      <p>
-        <strong>País de operación:</strong> {LEGAL_COUNTRY}. <strong>Contacto:</strong>{" "}
-        <a href={SUPPORT_EMAIL_HREF}>{SUPPORT_EMAIL}</a>.
-      </p>
-    </>
+    <p>
+      <strong>Titular:</strong> {LEGAL_OWNER}, {LEGAL_OWNER_DESCRIPTION}.{" "}
+      <strong>País de operación:</strong> {LEGAL_COUNTRY}.{" "}
+      <strong>Contacto:</strong> <a href={SUPPORT_EMAIL_HREF}>{SUPPORT_EMAIL}</a>.
+    </p>
   );
 }
 

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import LegalPage, { LegalOwnerDetails } from "../components/LegalPage";
+import LegalPage, { LegalIdentity } from "../components/LegalPage";
 import { SUPPORT_EMAIL, SUPPORT_EMAIL_HREF } from "../config/site";
 
 export default function Terms() {
@@ -11,7 +11,7 @@ export default function Terms() {
     >
       <section>
         <h2>1. Identificación del prestador</h2>
-        <LegalOwnerDetails />
+        <LegalIdentity />
       </section>
 
       <section>
@@ -19,7 +19,8 @@ export default function Terms() {
         <p>
           Appsem Store es un sitio informativo que publica fichas de aplicaciones Android
           desarrolladas por AppsMart Technology: descripción, capturas, requisitos técnicos,
-          valoraciones, comentarios y enlaces oficiales de descarga. No vendemos aplicaciones ni
+          valoraciones, comentarios y enlaces oficiales de descarga. Algunas fichas ofrecen además
+          descarga directa del archivo APK alojado por el desarrollador. No vendemos aplicaciones ni
           gestionamos pagos dentro de este sitio.
         </p>
         <p>
@@ -151,12 +152,11 @@ export default function Terms() {
       </section>
 
       <section>
-        <h2>13. Reclamaciones</h2>
+        <h2>13. Consultas y sugerencias</h2>
         <p>
-          Puedes presentar un reclamo o una queja a través del{" "}
-          <Link to="/libro-de-reclamaciones">Libro de Reclamaciones virtual</Link>, disponible de
-          forma permanente, o escribiendo a <a href={SUPPORT_EMAIL_HREF}>{SUPPORT_EMAIL}</a>. La
-          respuesta se emitirá en el plazo legal aplicable.
+          Las consultas, sugerencias o inconformidades sobre el servicio se atienden por correo en{" "}
+          <a href={SUPPORT_EMAIL_HREF}>{SUPPORT_EMAIL}</a>. Indica el asunto «Consulta» y los datos
+          necesarios para entender el caso.
         </p>
       </section>
 

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import LegalPage, { LegalOwnerDetails } from "../components/LegalPage";
+import LegalPage, { LegalIdentity } from "../components/LegalPage";
 import { SUPPORT_EMAIL, SUPPORT_EMAIL_HREF } from "../config/site";
 
 export default function LegalNotice() {
@@ -11,15 +11,14 @@ export default function LegalNotice() {
     >
       <section>
         <h2>1. Datos del titular</h2>
-        <LegalOwnerDetails />
+        <LegalIdentity />
         <p>
           Appsem Store es la tienda pública de aplicaciones de{" "}
           <a href="https://appsmart-technology.vercel.app" target="_blank" rel="noopener noreferrer">
             AppsMart Technology
           </a>
-          . El nombre comercial identifica la actividad del desarrollador; no sustituye los datos de
-          identificación formal que puedan exigirse por ley, que se facilitan por escrito cuando
-          corresponde.
+          . La tienda es gratuita y no vende bienes ni servicios: publica fichas y enlaces oficiales
+          y también puede alojar archivos APK para descarga directa.
         </p>
       </section>
 
@@ -28,8 +27,10 @@ export default function LegalNotice() {
         <p>
           Este sitio publica información sobre aplicaciones Android desarrolladas por el titular:
           descripciones, capturas, requisitos técnicos, políticas, enlaces de descarga y espacios de
-          valoración y comentarios. La información tiene finalidad informativa y no constituye una
-          oferta de venta de aplicaciones ni de servicios.
+          valoración y comentarios. Además de las fichas, puede alojar archivos APK para descarga
+          directa; esos archivos se ofrecen de forma gratuita y sin garantía comercial. La
+          información tiene finalidad informativa y no constituye una oferta de venta de
+          aplicaciones ni de servicios.
         </p>
       </section>
 
@@ -107,9 +108,8 @@ export default function LegalNotice() {
         <h2>9. Ley aplicable y jurisdicción</h2>
         <p>
           Este aviso se rige por la legislación de la República del Perú. Cualquier controversia se
-          someterá a los juzgados y tribunales de Lima, sin perjuicio de los derechos del consumidor
-          ante INDECOPI y de las reclamaciones que puedan presentarse ante el{" "}
-          <Link to="/libro-de-reclamaciones">Libro de Reclamaciones</Link>.
+          someterá a los juzgados y tribunales de Lima, sin perjuicio de los derechos que la
+          normativa reconoce a los consumidores.
         </p>
       </section>
 

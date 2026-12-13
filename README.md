@@ -12,10 +12,10 @@ Página pública profesional para Appsem Store, hecha con React + Vite + Firebas
 - Me gusta por app.
 - Valoración por estrellas.
 - Comentarios con moderación: se envían como `approved: false`.
-- Conteo de clics de descarga antes de abrir Google Play.
-- Páginas legales completas: aviso legal, privacidad, cookies, términos, libro de reclamaciones y seguridad.
+- Conteo de clics de descarga antes de abrir Google Play o el APK alojado.
+- Descarga directa de APK cuando la ficha la ofrece, con verificación de tamaño y SHA-256.
+- Páginas legales: aviso legal, privacidad, cookies, términos y seguridad.
 - Aviso de cookies con consentimiento previo: Firebase Analytics solo se carga si el usuario lo acepta.
-- Libro de Reclamaciones virtual con generación de constancia y plazo de respuesta de 30 días.
 - Documentos legales estáticos por aplicación para poder enlazarlos desde Google Play.
 - Despliegue en Cloudflare Pages con rutas SEO prerenderizadas y Pages Functions.
 
@@ -34,25 +34,22 @@ npm run build
 
 ## Documentación legal
 
-Los datos institucionales (correo oficial, versión y fecha de los documentos,
-RUC y domicilio del titular) se editan en `src/config/site.js`. El correo de
-atención es único: `support.apps.amt@gmail.com`.
+Los datos institucionales (correo oficial, versión y fecha de los documentos) se
+editan en `src/config/site.js`. El correo de atención es único:
+`support.apps.amt@gmail.com`. No se publican RUC ni domicilio: Google Play no los
+exige y la tienda no vende bienes ni servicios.
 
 | Ruta | Documento |
 | --- | --- |
 | `/aviso-legal` | Aviso legal e identificación del titular |
 | `/privacy` | Política de privacidad |
 | `/cookies` | Política de cookies y preferencias |
-| `/terms` | Términos y condiciones |
-| `/libro-de-reclamaciones` | Libro de Reclamaciones virtual |
+| `/terms` | Términos y condiciones (incluye descarga directa de APK) |
 | `/seguridad` | Seguridad y reporte de vulnerabilidades |
 
 Los documentos de cada aplicación viven en `public/apps/<slug>/` y se generan de
-forma estática. La guía de mantenimiento, el inventario por aplicación y las
-tareas pendientes están en [`docs/DOCUMENTOS_LEGALES.md`](docs/DOCUMENTOS_LEGALES.md).
-
-> Pendiente: completar `LEGAL_TAX_ID` y `LEGAL_ADDRESS` en `src/config/site.js`.
-> Mientras estén vacíos, el aviso legal indica que se facilitan por escrito.
+forma estática. La guía de mantenimiento e inventario por aplicación está en
+[`docs/DOCUMENTOS_LEGALES.md`](docs/DOCUMENTOS_LEGALES.md).
 
 ## Estructura Firestore esperada
 

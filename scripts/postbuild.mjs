@@ -46,11 +46,6 @@ const STATIC_ROUTES = {
     description: "Identificación del titular de Appsem Store, condiciones de acceso, propiedad intelectual y responsabilidad sobre los contenidos.",
     priority: "0.4"
   },
-  "/libro-de-reclamaciones": {
-    title: "Libro de Reclamaciones | Appsem Store",
-    description: "Presenta un reclamo o una queja sobre Appsem Store. Constancia inmediata con código y respuesta en un máximo de 30 días calendario.",
-    priority: "0.5"
-  },
   "/seguridad": {
     title: "Seguridad y vulnerabilidades | Appsem Store",
     description: "Cómo reportar una vulnerabilidad en Appsem Store, qué incluimos en el alcance y qué plazos de respuesta ofrecemos.",

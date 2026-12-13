@@ -94,8 +94,8 @@ export default function Security() {
         </p>
         <p>
           Para asuntos de privacidad y protección de datos, revisa la{" "}
-          <Link to="/privacy">política de privacidad</Link>; para reclamaciones de consumo, el{" "}
-          <Link to="/libro-de-reclamaciones">Libro de Reclamaciones</Link>.
+          <Link to="/privacy">política de privacidad</Link>; para consultas generales, la página de{" "}
+          <Link to="/contact">contacto</Link>.
         </p>
       </section>
     </LegalPage>

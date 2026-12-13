@@ -39,7 +39,6 @@ export default function Footer() {
           <Link to="/privacy">Política de privacidad</Link>
           <Link to="/cookies">Política de cookies</Link>
           <Link to="/terms">Términos y condiciones</Link>
-          <Link to="/libro-de-reclamaciones">Libro de Reclamaciones</Link>
           <button type="button" className="footer-consent-button" onClick={openConsentSettings}>
             Preferencias de cookies
           </button>

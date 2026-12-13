@@ -37,15 +37,12 @@ export default function Contact() {
       </section>
 
       <section>
-        <h2>Reclamaciones y derechos del consumidor</h2>
+        <h2>Consultas y sugerencias</h2>
         <p>
-          Si tu solicitud es un reclamo o una queja sobre el servicio, usa el Libro de
-          Reclamaciones: emite una constancia con código y se responde en un máximo de 30 días
-          calendario.
+          También atendemos consultas, sugerencias e inconformidades sobre el servicio en el mismo
+          correo oficial. Indica el asunto «Consulta» y describe el caso con el enlace o la
+          aplicación correspondiente.
         </p>
-        <Link className="outline-button" to="/libro-de-reclamaciones">
-          Ir al Libro de Reclamaciones
-        </Link>
       </section>
 
       <section>

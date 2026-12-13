@@ -52,16 +52,15 @@ export default function About() {
       <section>
         <h2>Transparencia y documentos</h2>
         <p>
-          La tienda publica sus condiciones, su política de privacidad, el detalle de las cookies,
-          el aviso legal y un Libro de Reclamaciones disponible de forma permanente. Cada aplicación
-          mantiene además sus propios documentos legales enlazados desde su ficha.
+          La tienda publica sus condiciones, su política de privacidad, el detalle de las cookies y
+          el aviso legal. Cada aplicación mantiene además sus propios documentos legales enlazados
+          desde su ficha.
         </p>
         <div className="legal-inline-links">
           <Link to="/aviso-legal">Aviso legal</Link>
           <Link to="/privacy">Privacidad</Link>
           <Link to="/cookies">Cookies</Link>
           <Link to="/terms">Términos</Link>
-          <Link to="/libro-de-reclamaciones">Reclamaciones</Link>
           <Link to="/seguridad">Seguridad</Link>
         </div>
       </section>

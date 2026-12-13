@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import LegalPage, { LegalOwnerDetails } from "../components/LegalPage";
+import LegalPage, { LegalIdentity } from "../components/LegalPage";
 import { SUPPORT_EMAIL, SUPPORT_EMAIL_HREF } from "../config/site";
 
 export default function Privacy() {
@@ -11,11 +11,11 @@ export default function Privacy() {
     >
       <section>
         <h2>1. Responsable del tratamiento</h2>
-        <LegalOwnerDetails />
+        <LegalIdentity />
         <p>
           El responsable del tratamiento de los datos descritos en esta política es el titular de
-          Appsem Store. Para cualquier consulta, solicitud o reclamo relacionado con datos
-          personales puedes escribir a <a href={SUPPORT_EMAIL_HREF}>{SUPPORT_EMAIL}</a>.
+          Appsem Store. Para cualquier consulta o solicitud relacionada con datos personales puedes
+          escribir a <a href={SUPPORT_EMAIL_HREF}>{SUPPORT_EMAIL}</a>.
         </p>
         <p>
           Esta política cubre exclusivamente el sitio web de Appsem Store. Cada aplicación publicada
@@ -64,14 +64,12 @@ export default function Privacy() {
           <Link to="/cookies">política de cookies</Link>.
         </p>
 
-        <h3>2.5. Comunicaciones de soporte y reclamaciones</h3>
+        <h3>2.5. Comunicaciones de soporte</h3>
         <p>
           Si nos escribes por correo para pedir soporte, reportar un problema de seguridad o
-          presentar un reclamo, tratamos tu dirección de correo, tu nombre si lo indicas y el
+          plantear una consulta, tratamos tu dirección de correo, tu nombre si lo indicas y el
           contenido del mensaje, con la única finalidad de atenderte y mantener constancia de la
-          conversación. Cuando usas el Libro de Reclamaciones, tratamos además tu documento de
-          identidad y domicilio porque son datos exigidos por la normativa de protección al
-          consumidor para identificar al reclamante y emitir respuesta.
+          conversación.
         </p>
       </section>
 
@@ -98,9 +96,8 @@ export default function Privacy() {
             consentimiento, revocable en cualquier momento.
           </li>
           <li>
-            <strong>Atención de soporte y reclamaciones:</strong> responder consultas y cumplir el
-            plazo legal de respuesta. Base legal: consentimiento y obligaciones legales de consumo y
-            protección de datos.
+            <strong>Atención de soporte:</strong> responder consultas y solicitudes de las personas
+            usuarias. Base legal: consentimiento y ejecución del servicio solicitado.
           </li>
         </ul>
         <p>No utilizamos tus datos para elaborar perfiles publicitarios ni los vendemos.</p>
@@ -137,8 +134,8 @@ export default function Privacy() {
             retención de Google Analytics.
           </li>
           <li>
-            <strong>Correos de soporte y reclamaciones:</strong> hasta 12 meses después de cerrada la
-            incidencia, salvo que la ley exija conservarlos más tiempo.
+            <strong>Correos de soporte:</strong> hasta 12 meses después de cerrada la incidencia,
+            salvo que la ley exija conservarlos más tiempo.
           </li>
         </ul>
       </section>
