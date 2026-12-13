@@ -244,7 +244,7 @@ export default function AppDetails() {
   };
 
   return (
-    <main>
+    <main id="contenido">
       <Seo
         title={app.title}
         description={description}

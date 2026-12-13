@@ -5,6 +5,7 @@ import AppCard from "../components/AppCard";
 import CategoryTabs from "../components/CategoryTabs";
 import EmptyState from "../components/EmptyState";
 import LoadingState from "../components/LoadingState";
+import Seo from "../components/Seo";
 import { categories, categoryMap } from "../data/categories";
 import { getPublishedAppsPage } from "../services/appsService";
 import { fallbackIcon, showFallbackAppIcon } from "../utils/appIconFallback.js";
@@ -178,8 +179,13 @@ export default function Home() {
 
   return (
     <>
+      <Seo
+        title="Tienda de apps"
+        description="Descubre aplicaciones oficiales desarrolladas por AppsMart Technology en Appsem Store."
+        path="/"
+      />
       <CategoryTabs activeCategory={activeCategory} onChange={setActiveCategory} />
-      <main className="container home-store-content">
+      <main id="contenido" className="container home-store-content">
         {loading ? <LoadingState text="Cargando apps publicadas..." /> : null}
         {error ? <div className="error-box">{error}</div> : null}
 

@@ -7,4 +7,7 @@
   <url><loc>https://appsem-store.pages.dev/privacy</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://appsem-store.pages.dev/cookies</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://appsem-store.pages.dev/terms</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://appsem-store.pages.dev/aviso-legal</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://appsem-store.pages.dev/libro-de-reclamaciones</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://appsem-store.pages.dev/seguridad</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

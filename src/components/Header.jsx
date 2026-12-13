@@ -1,5 +1,5 @@
 import { Link, NavLink, useLocation, useSearchParams } from "react-router-dom";
-import { Grid2X2, Search, Share2, ShieldCheck } from "lucide-react";
+import { Grid2X2, LifeBuoy, Search, Share2, ShieldCheck } from "lucide-react";
 
 export default function Header() {
   const { pathname } = useLocation();
@@ -77,6 +77,9 @@ export default function Header() {
           <nav className="top-nav" aria-label="Navegación principal">
             <NavLink to="/" end>
               <Grid2X2 size={17} /> Apps
+            </NavLink>
+            <NavLink to="/contact">
+              <LifeBuoy size={17} /> Contacto
             </NavLink>
             <NavLink to="/privacy">
               <ShieldCheck size={17} /> Privacidad

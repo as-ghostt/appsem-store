@@ -1,8 +1,8 @@
 import { useEffect } from "react";
+import { SITE_NAME, SITE_URL } from "../config/site";
 
-const SITE_NAME = "Appsem Store";
-const SITE_URL = (import.meta.env.VITE_PUBLIC_SITE_ORIGIN || "https://appsem-store.pages.dev").replace(/[/]$/, "");
-const DEFAULT_DESCRIPTION = "Descubre aplicaciones oficiales desarrolladas por AppsMart Technology en Appsem Store.";
+const DEFAULT_DESCRIPTION =
+  "Descubre aplicaciones oficiales desarrolladas por AppsMart Technology en Appsem Store.";
 const DEFAULT_IMAGE = `${SITE_URL}/images/web/appsem-store-icon-512.png`;
 
 function upsertMeta(selector, attributes) {
@@ -30,21 +30,24 @@ export default function Seo({
   path = "/",
   image = DEFAULT_IMAGE,
   type = "website",
-  schema
+  schema,
+  noindex = false
 }) {
   useEffect(() => {
     const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Tienda de apps`;
     const canonical = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+    const robots = noindex ? "noindex, follow" : "index, follow, max-image-preview:large";
 
     document.title = fullTitle;
     upsertMeta('meta[name="description"]', { name: "description", content: description });
-    upsertMeta('meta[name="robots"]', { name: "robots", content: "index, follow, max-image-preview:large" });
+    upsertMeta('meta[name="robots"]', { name: "robots", content: robots });
     upsertMeta('meta[property="og:title"]', { property: "og:title", content: fullTitle });
     upsertMeta('meta[property="og:description"]', { property: "og:description", content: description });
     upsertMeta('meta[property="og:type"]', { property: "og:type", content: type });
     upsertMeta('meta[property="og:url"]', { property: "og:url", content: canonical });
     upsertMeta('meta[property="og:image"]', { property: "og:image", content: image });
     upsertMeta('meta[property="og:site_name"]', { property: "og:site_name", content: SITE_NAME });
+    upsertMeta('meta[property="og:locale"]', { property: "og:locale", content: "es_PE" });
     upsertMeta('meta[name="twitter:card"]', { name: "twitter:card", content: "summary_large_image" });
     upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: fullTitle });
     upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: description });
@@ -66,7 +69,7 @@ export default function Seo({
       const currentSchema = document.head.querySelector('script[data-appsem-schema="true"]');
       if (currentSchema) currentSchema.remove();
     };
-  }, [title, description, path, image, type, schema]);
+  }, [title, description, path, image, type, schema, noindex]);
 
   return null;
 }

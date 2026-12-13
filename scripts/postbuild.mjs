@@ -28,18 +28,33 @@ const STATIC_ROUTES = {
   },
   "/privacy": {
     title: "Política de privacidad | Appsem Store",
-    description: "Consulta cómo Appsem Store trata la información y protege la privacidad de sus usuarios.",
+    description: "Cómo Appsem Store trata los datos de quienes visitan la tienda, valoran, comentan o descargan aplicaciones.",
     priority: "0.5"
   },
   "/cookies": {
     title: "Política de cookies | Appsem Store",
-    description: "Información sobre el uso de cookies y almacenamiento local en Appsem Store.",
+    description: "Qué almacenamiento usa Appsem Store, para qué sirve, cuánto dura y cómo aceptar o rechazar la analítica.",
     priority: "0.5"
   },
   "/terms": {
     title: "Términos y condiciones | Appsem Store",
-    description: "Consulta los términos y condiciones de uso de Appsem Store.",
+    description: "Condiciones de uso de Appsem Store: acceso, contenido de usuarios, descargas, responsabilidad y ley aplicable.",
     priority: "0.5"
+  },
+  "/aviso-legal": {
+    title: "Aviso legal | Appsem Store",
+    description: "Identificación del titular de Appsem Store, condiciones de acceso, propiedad intelectual y responsabilidad sobre los contenidos.",
+    priority: "0.4"
+  },
+  "/libro-de-reclamaciones": {
+    title: "Libro de Reclamaciones | Appsem Store",
+    description: "Presenta un reclamo o una queja sobre Appsem Store. Constancia inmediata con código y respuesta en un máximo de 30 días calendario.",
+    priority: "0.5"
+  },
+  "/seguridad": {
+    title: "Seguridad y vulnerabilidades | Appsem Store",
+    description: "Cómo reportar una vulnerabilidad en Appsem Store, qué incluimos en el alcance y qué plazos de respuesta ofrecemos.",
+    priority: "0.4"
   }
 };
 

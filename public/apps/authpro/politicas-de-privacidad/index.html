@@ -1,66 +1,214 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Política de Privacidad | AuthPro+</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidad | AuthPro+</title>
+  <meta name="description" content="Qué datos trata AuthPro+ en tu dispositivo, cómo se protege el respaldo en Google Drive, qué mide Firebase y cómo ejercer tus derechos de privacidad.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://appsem-store.pages.dev/apps/authpro/politicas-de-privacidad/">
+  <link rel="stylesheet" href="/apps/authpro/legal.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
 
-<nav>
-  <a href="../politicas-privacidad/">Política de Privacidad</a> |
-  <a href="../politicas-eliminacion/">Eliminación de Datos</a> |
-  <a href="../terminos-condiciones/">Términos y Condiciones</a>
-</nav>
-<hr>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/apps/authpro/">AuthPro+ <span class="brand-sub">AppsMart Technology · Android</span></a>
+      <nav class="docs-nav" aria-label="Documentos legales">
+        <a href="/apps/authpro/politicas-de-privacidad/" aria-current="page">Privacidad</a>
+        <a href="/apps/authpro/terminos-y-condiciones/">Términos y condiciones</a>
+        <a href="/apps/authpro/eliminacion-de-datos/">Eliminación de datos</a>
+        <a href="/apps/authpro/aviso-legal/">Aviso legal</a>
+      </nav>
+    </div>
+  </header>
 
-<h1>Política de Privacidad – AuthPro+</h1>
-<p><strong>Última actualización:</strong> 13/12/2025</p>
+  <main id="contenido" class="wrap">
+    <p class="eyebrow">Documentos legales · Android</p>
+    <h1>Política de privacidad</h1>
+    <p class="lead">Qué información trata AuthPro+, dónde se guarda, quién puede acceder a ella y cómo puedes controlarla.</p>
+    <p class="meta">Versión 2.0 · Última actualización: 13 de diciembre de 2026</p>
 
-<p>AuthPro+ es una aplicación de autenticación diseñada para generar códigos de verificación temporales y proteger el acceso a cuentas mediante mecanismos de seguridad locales.</p>
+    <article class="card">
+      <section>
+        <h2>1. Responsable y alcance</h2>
+        <p>El responsable de esta aplicación es <strong>AppsMart Technology</strong>, nombre comercial de un desarrollador independiente con actividad en Perú. Este sitio no publica RUC, domicilio ni razón social; las consultas se atienden en el correo de contacto indicado en la sección 15.</p>
+        <p>Esta política se aplica a la app Android <strong>AuthPro+</strong> y a estas páginas de documentación legal. No cubre los servicios de Google que puedas usar junto con la app, como Google Drive o Firebase, que se rigen por sus propias políticas.</p>
+        <p>AuthPro+ no tiene servidores ni bases de datos propios. El desarrollador no recibe, no almacena y no puede consultar el contenido de tus cuentas de autenticación.</p>
+      </section>
 
-<h2>1. Información que se recopila</h2>
-<p>AuthPro+ no recopila ni almacena datos personales en servidores propios.</p>
-<ul>
-  <li>Cuentas de autenticación agregadas manualmente o mediante escaneo de códigos QR.</li>
-  <li>Claves necesarias para la generación de códigos de autenticación temporales.</li>
-</ul>
+      <section>
+        <h2>2. Datos que trata el dispositivo</h2>
+        <p>AuthPro+ funciona en tu teléfono. Los datos que necesitas para usar la app se guardan en el almacenamiento privado de la aplicación:</p>
+        <ul>
+          <li><strong>Cuentas 2FA que agregas:</strong> la etiqueta de la cuenta, el nombre del servicio y la clave secreta TOTP necesaria para generar los códigos.</li>
+          <li><strong>Ajustes de la app:</strong> el PIN de acceso, las preferencias de seguridad y la configuración que elijas.</li>
+          <li><strong>Códigos de verificación:</strong> se generan localmente cada 30 segundos y no se transmiten a ningún servidor.</li>
+        </ul>
+        <p>No necesitas crear una cuenta ni dar tu nombre, correo electrónico o número de teléfono para generar códigos. La app no envía tus cuentas ni tus secretos TOTP al desarrollador.</p>
 
-<h2>2. Generación de códigos de autenticación</h2>
-<p>Los códigos se generan localmente y se actualizan automáticamente cada <strong>30 segundos</strong> utilizando estándares de autenticación de dos factores (2FA).</p>
+        <div class="table-scroll">
+          <table>
+            <caption>Resumen de dónde vive cada dato</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dato</th>
+                <th scope="col">Dónde se guarda</th>
+                <th scope="col">Acceso del desarrollador</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cuentas y claves TOTP</td>
+                <td>Almacenamiento privado de la app, en tu dispositivo</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Ajustes y PIN</td>
+                <td>Almacenamiento privado de la app, en tu dispositivo</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Respaldo (opcional)</td>
+                <td>Tu propio Google Drive, protegido con tu contraseña</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-<h2>3. Almacenamiento de la información</h2>
-<ul>
-  <li>Almacenamiento local en el dispositivo del usuario.</li>
-  <li>Respaldo opcional en la cuenta de Google Drive del usuario.</li>
-</ul>
-<p>El desarrollador no tiene acceso a estos datos.</p>
+      <section>
+        <h2>3. Respaldo opcional en Google Drive</h2>
+        <p>El respaldo es opcional. Solo se crea si lo activas, y se guarda en la cuenta de Google Drive que tú elijas.</p>
+        <ul>
+          <li>La contraseña del respaldo la defines tú. Se usa para cifrar el contenido y no se envía al desarrollador ni a un servidor propio.</li>
+          <li>El desarrollador no tiene acceso al archivo de respaldo ni a tu contraseña, y no puede recuperarla.</li>
+          <li>Google presta el servicio de almacenamiento y aplica sus propias condiciones y políticas.</li>
+          <li>Puedes eliminar el respaldo desde tu Google Drive o desactivar la función cuando quieras.</li>
+        </ul>
+        <div class="callout">
+          <p><strong>Importante:</strong> si olvidas la contraseña del respaldo, el archivo no se puede restaurar ni descifrar. Nadie, incluido el desarrollador, puede ayudarte a recuperarla.</p>
+        </div>
+      </section>
 
-<h2>4. Respaldo en Google Drive y contraseña</h2>
-<p>El respaldo está protegido mediante una contraseña definida por el usuario.</p>
-<ul>
-  <li>La contraseña es creada y gestionada exclusivamente por el usuario.</li>
-  <li>No es almacenada ni recuperable por el desarrollador.</li>
-  <li>Si se pierde, el respaldo no podrá restaurarse.</li>
-</ul>
+      <section>
+        <h2>4. PIN y biometría</h2>
+        <p>El PIN es una protección local y opcional para abrir la app. Se valida en tu dispositivo y no se envía fuera de él.</p>
+        <p>La biometría se usa a través del sistema Android: la app recibe únicamente la confirmación de que la verificación fue correcta o incorrecta. AuthPro+ no accede a tus datos biométricos ni los almacena; las plantillas permanecen en el sistema del teléfono.</p>
+        <p>Como no hay servidores propios, no existe un mecanismo remoto para recuperar tu PIN o tu contraseña de respaldo.</p>
+      </section>
 
-<h2>5. Seguridad y acceso</h2>
-<ul>
-  <li>PIN de seguridad</li>
-  <li>Autenticación biométrica (huella digital)</li>
-</ul>
-<p>AuthPro+ no accede ni almacena datos biométricos.</p>
+      <section>
+        <h2>5. Firebase Analytics y Firebase Crashlytics</h2>
+        <p>AuthPro+ usa dos servicios de Google con fines técnicos:</p>
+        <ul>
+          <li><strong>Firebase Analytics:</strong> registra eventos de uso agregados y anónimos, junto con información técnica del dispositivo y de la app, para entender cómo se utiliza.</li>
+          <li><strong>Firebase Crashlytics:</strong> registra información técnica cuando la app falla, como el modelo del dispositivo, la versión de Android, la versión de la app y la traza del error, para corregir problemas de estabilidad.</li>
+        </ul>
+        <p>Estos servicios <strong>no reciben el contenido de tus cuentas 2FA</strong>: no se les envían claves TOTP, códigos generados, el contenido de tus respaldos, tu contraseña de respaldo ni tu PIN.</p>
+        <p>Google actúa como proveedor de estos servicios y trata la información conforme a sus propias condiciones.</p>
+      </section>
 
-<h2>6. Uso de servicios de Firebase</h2>
-<p>AuthPro+ utiliza Firebase únicamente con fines técnicos:</p>
-<ul>
-  <li>Firebase Analytics (uso anónimo)</li>
-  <li>Firebase Crashlytics (estabilidad y errores)</li>
-</ul>
-<p>Firebase no se utiliza para almacenar cuentas, códigos 2FA, respaldos ni contraseñas.</p>
+      <section>
+        <h2>6. Finalidades del tratamiento</h2>
+        <ul>
+          <li>Generar y mostrar tus códigos de verificación de dos factores.</li>
+          <li>Guardar y organizar las cuentas que agregas en tu dispositivo.</li>
+          <li>Proteger el acceso a la app con PIN y con la biometría del sistema.</li>
+          <li>Crear y restaurar respaldos cuando tú lo decides.</li>
+          <li>Detectar fallos y mejorar la estabilidad de la aplicación.</li>
+          <li>Atender tus consultas, reportes y solicitudes enviadas por correo.</li>
+        </ul>
+        <p>No usamos tus datos para publicidad ni para crear perfiles comerciales.</p>
+      </section>
 
-<h2>7. Contacto</h2>
-<p>Correo de soporte: <strong>support@appsmarttechnology.com</strong></p>
+      <section>
+        <h2>7. Base legal</h2>
+        <ul>
+          <li><strong>Ejecución del servicio:</strong> el tratamiento local es necesario para que la app genere códigos y mantenga tus cuentas en el dispositivo.</li>
+          <li><strong>Tu consentimiento:</strong> el respaldo en Google Drive solo se crea si lo activas, y la analítica de uso se basa en tu consentimiento al utilizar la app con esta información disponible. Puedes retirar tu consentimiento o oponerte en cualquier momento escribiendo al correo de contacto.</li>
+          <li><strong>Cumplimiento de obligaciones legales:</strong> cuando resulte exigible, por ejemplo para atender un requerimiento de una autoridad competente.</li>
+        </ul>
+      </section>
 
+      <section>
+        <h2>8. Conservación</h2>
+        <ul>
+          <li><strong>Datos locales:</strong> permanecen en tu dispositivo mientras la app esté instalada. Se eliminan al desinstalarla o al borrar el almacenamiento de la aplicación en los ajustes de Android.</li>
+          <li><strong>Respaldos:</strong> permanecen en tu Google Drive hasta que los borres tú.</li>
+          <li><strong>Firebase:</strong> la información técnica se conserva según los periodos que aplica Google en esos servicios; el desarrollador no opera esos sistemas.</li>
+          <li><strong>Correos de soporte:</strong> conservamos la conversación el tiempo necesario para atender tu solicitud y la eliminamos dentro de los 30 días calendario siguientes a su cierre.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>9. Destinatarios y transferencias internacionales</h2>
+        <p>No vendemos tus datos ni los compartimos con fines publicitarios. Los únicos destinatarios son:</p>
+        <ul>
+          <li><strong>Google:</strong> Firebase Analytics, Firebase Crashlytics y el almacenamiento en tu propio Google Drive.</li>
+          <li><strong>Autoridades competentes:</strong> solo cuando exista una obligación legal que lo exija.</li>
+        </ul>
+        <p>Google puede tratar información en servidores ubicados en otros países, conforme a sus condiciones y a sus propias políticas. Cuando activas el respaldo, eliges tú la cuenta de Google donde se almacena.</p>
+      </section>
+
+      <section>
+        <h2>10. Seguridad</h2>
+        <p>AuthPro+ aplica estas medidas:</p>
+        <ul>
+          <li>El respaldo se cifra y se protege con una contraseña que solo tú conoces.</li>
+          <li>El acceso a la app puede protegerse con PIN y con la biometría del sistema.</li>
+          <li>No existen servidores propios que puedan ser atacados ni donde se acumulen cuentas de usuarios.</li>
+        </ul>
+        <p>Ningún sistema es completamente seguro. Te recomendamos proteger tu teléfono con un bloqueo de pantalla, mantener actualizado Android, guardar tu contraseña de respaldo en un lugar seguro y no compartir tus claves TOTP.</p>
+      </section>
+
+      <section>
+        <h2>11. Menores de 14 años</h2>
+        <p>AuthPro+ no está dirigida a menores de 14 años. No recolectamos de forma intencional datos de menores de esa edad. Si un menor necesita usar la app, debe hacerlo con la autorización y supervisión de su padre, madre o tutor.</p>
+        <p>Si crees que un menor nos envió información por correo, escríbenos y la eliminaremos.</p>
+      </section>
+
+      <section>
+        <h2>12. Tus derechos</h2>
+        <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición y portabilidad, así como retirar el consentimiento que hayas otorgado. Muchos de ellos se ejercen directamente:</p>
+        <ul>
+          <li>Consultar los datos de tus cuentas: están visibles en la propia app.</li>
+          <li>Rectificar o eliminar una cuenta: puedes editarla o borrarla desde la app.</li>
+          <li>Eliminar el respaldo: bórralo desde tu Google Drive.</li>
+          <li>Eliminar todo lo local: desinstala la app o borra su almacenamiento en los ajustes de Android.</li>
+        </ul>
+        <p>Para cualquier otra solicitud escribe a <a href="mailto:support.apps.amt@gmail.com">support.apps.amt@gmail.com</a> con el asunto <strong>Derechos de privacidad</strong>, indicando qué derecho quieres ejercer. Responderemos como máximo en <strong>30 días calendario</strong>. El ejercicio de estos derechos es gratuito.</p>
+        <p>Como el desarrollador no almacena tus cuentas ni tus respaldos, en varios casos la respuesta será una guía para que ejerzas el derecho en tu dispositivo o en tu cuenta de Google.</p>
+      </section>
+
+      <section>
+        <h2>13. Autoridad de control y derecho a reclamar</h2>
+        <p>En Perú, la autoridad competente en materia de protección de datos personales es la <strong>Autoridad Nacional de Protección de Datos Personales (ANPD)</strong>, adscrita al Ministerio de Justicia y Derechos Humanos.</p>
+        <p>Si consideras que no hemos atendido correctamente tu solicitud, puedes presentar un reclamo ante esa autoridad. También puedes escribirnos primero para intentar resolver el problema por la vía del diálogo.</p>
+      </section>
+
+      <section>
+        <h2>14. Cambios en esta política</h2>
+        <p>Si cambia el funcionamiento de la app o la forma en que trata la información, publicaremos una nueva versión de esta política en esta misma página, con su número de versión y su fecha de actualización.</p>
+        <p>Te recomendamos revisar esta página cuando actualices la aplicación.</p>
+      </section>
+
+      <section>
+        <h2>15. Contacto</h2>
+        <p>Para consultas sobre privacidad, soporte técnico o ejercicio de derechos:</p>
+        <p><a href="mailto:support.apps.amt@gmail.com">support.apps.amt@gmail.com</a></p>
+        <p>Este es el único correo oficial de soporte y privacidad de AuthPro+.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 AppsMart Technology · AuthPro+ · Todos los derechos reservados.</p>
+      <p>Contacto: <a href="mailto:support.apps.amt@gmail.com">support.apps.amt@gmail.com</a></p>
+    </div>
+  </footer>
 </body>
 </html>

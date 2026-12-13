@@ -1,6 +1,5 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
-import { getAnalytics, isSupported } from "firebase/analytics";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDOqThC4Cvtm_7WFBlFpkPppWN7xfqgVIc",
@@ -16,8 +15,28 @@ const app = initializeApp(firebaseConfig);
 
 export const db = getFirestore(app);
 
-isSupported().then((supported) => {
-  if (supported) getAnalytics(app);
-});
+let analyticsRequest = null;
+
+/**
+ * Firebase Analytics se carga en un chunk aparte y solo cuando el usuario dio
+ * consentimiento. Sin consentimiento no se descarga el SDK de medición ni se
+ * envían eventos a Google.
+ */
+export function enableAnalytics() {
+  if (analyticsRequest) return analyticsRequest;
+
+  analyticsRequest = import("firebase/analytics")
+    .then(async ({ getAnalytics, isSupported }) => {
+      const supported = await isSupported();
+      if (!supported) return null;
+      return getAnalytics(app);
+    })
+    .catch((error) => {
+      console.warn("No se pudo iniciar la analítica:", error?.message || error);
+      return null;
+    });
+
+  return analyticsRequest;
+}
 
 export default app;
