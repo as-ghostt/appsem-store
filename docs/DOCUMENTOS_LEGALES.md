@@ -64,7 +64,7 @@ public/apps/<slug>/reporte-seguridad-vulnerabilidades/index.html
 | biblia-universal | Sí | Sí | Sí | Sí | Sí |
 | biblia-universal-lite | Sí | Sí | Sí | Sí | Sí |
 | botshow | Sí | Sí | Sí | Sí | — |
-| screenpro | Sí | Sí | Sí | No aplica (sin cuentas) | — |
+| screenpro | Sí | Sí | Sí | No aplica (sin cuentas) | Enlace a `/seguridad` |
 | una-palabra | Sí | Sí | Sí | Sí | Sí |
 | verdad-o-reto | Sí | Sí | Sí | No aplica (sin cuentas) | — |
 
@@ -76,24 +76,53 @@ public/apps/<slug>/reporte-seguridad-vulnerabilidades/index.html
 | biblia-universal | Biblia con planes, favoritos y sincronización | Sí | Anuncios, suscripción y donaciones | Google Drive, Firebase y GitHub | No declarado |
 | biblia-universal-lite | Versión ligera de la biblia | Sí | Anuncios, suscripción y donaciones | Google Drive, Firebase y GitHub | No declarado |
 | botshow | Automatización de LIVE, TTS y estadísticas | Sí (Google) | Licencia/suscripción | Dispositivo, Firebase y Cloudflare | `com.appsmarttechnology.botshow` |
-| screenpro | Grabador de pantalla con audio, facecam y controles flotantes | No | AdMob (condicional) | Solo dispositivo | No declarado (paquete no consta en el repo) |
+| screenpro | Grabador de pantalla con audio, facecam, controles flotantes y anotaciones | No | Google AdMob (versión con publicidad) | Solo dispositivo (`DCIM/ScreenPro` y preferencias); la publicidad usa Internet | `com.appsmarttechnology.screenpro` |
 | una-palabra | Reto bíblico con progreso, estrellas y diamantes | No | Anuncios | Solo dispositivo | No declarado |
 | verdad-o-reto | Juego para mayores de 18 años con contenido entre amigos | No | AdMob/Firebase | Solo dispositivo | `com.appsmarttechnology.verdadoreto` |
 
+### Verificación de ScreenPro+ contra el proyecto Android
+
+Los documentos de `screenpro` se contrastaron con el proyecto
+`D:\Android\Proyectos\ScreenPro_Android` (revisado el 13 de diciembre de 2026):
+
+- `applicationId` y `namespace`: `com.appsmarttechnology.screenpro`.
+- `versionName` 1.0, `versionCode` 1, `minSdk` 26 (Android 8.0), `targetSdk` 37.
+- En el código revisado no había SDK de Firebase, AdMob, Crashlytics ni
+  facturación, y el manifiesto no declaraba `INTERNET`. El titular confirmó que
+  la versión publicada **sí incluirá publicidad de AdMob**, por lo que los
+  documentos describen la versión con anuncios: permiso de Internet, datos
+  publicitarios y consentimiento.
+- Preferencias en `SharedPreferences("screen_pro_prefs")`; grabaciones y capturas
+  en `DCIM/ScreenPro` mediante `MediaStore`; archivo temporal en la caché.
+- `allowBackup=true` con reglas vacías: Android puede incluir las preferencias en
+  la copia de seguridad de la cuenta Google del usuario.
+- Nombre visible: **ScreenPro+** (`strings.xml`), no "ScreenPro".
+
+Antes de publicar con publicidad hay que añadir el SDK de AdMob y el permiso
+`INTERNET`, y declarar en Play Console (Data safety) la recogida de
+identificadores del dispositivo con fines publicitarios.
+
+Los documentos anteriores describían AdMob, anuncios personalizados, UMP e
+identificadores como algo condicional; se reescribieron para que coincidan con la
+versión que se va a publicar.
+
 ### Huecos conocidos por aplicación
 
-- **screenpro**: no tiene página índice ni página de reporte de seguridad, y sus
-  documentos no declaran el paquete Android. Tampoco mencionan si la app usa
-  Firebase/Crashlytics; si los usa, falta declararlo en privacidad.
+- **screenpro**: no tiene página propia de reporte de seguridad; enlaza a
+  `/seguridad`. La página independiente de eliminación de datos se retiró: Play
+  solo exige esa URL cuando la app permite crear cuentas, y las instrucciones de
+  borrado viven ahora en la privacidad (§11).
 - **verdad-o-reto**: sin página índice ni reporte de seguridad propio.
 - **authpro** y **botshow**: no tienen página de reporte de seguridad; el canal
   disponible es la página `/seguridad` de la tienda.
-- **Cinco apps sin índice** (`biblia-universal`, `biblia-universal-lite`,
-  `screenpro`, `una-palabra`, `verdad-o-reto`): se llega a sus documentos desde
-  la ficha o desde los enlaces internos, pero no hay una URL única que los
-  agrupe.
+- **Cuatro apps sin índice** (`biblia-universal`, `biblia-universal-lite`,
+  `una-palabra`, `verdad-o-reto`): se llega a sus documentos desde la ficha o
+  desde los enlaces internos, pero no hay una URL única que los agrupe.
 - Las fechas de los documentos por app van de junio a diciembre de 2026; cada
   app mantiene su propia versión y no hay un versionado común.
+- Las apps con APK en el repositorio (`biblia-universal-lite`, BotShow) deben
+  actualizar versión, tamaño y SHA-256 en la ficha cuando publiquen un archivo
+  nuevo.
 
 
 Reglas:
