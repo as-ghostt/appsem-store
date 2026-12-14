@@ -85,6 +85,10 @@ function updateMeta(html, { title, description, canonical, image, robots = "inde
     [/<meta property="og:description" content="[^"]*"\s*\/>/i, `<meta property="og:description" content="${escapeHtml(description)}" />`],
     [/<meta property="og:url" content="[^"]*"\s*\/>/i, `<meta property="og:url" content="${escapeHtml(canonical)}" />`],
     [/<meta property="og:image" content="[^"]*"\s*\/>/i, `<meta property="og:image" content="${escapeHtml(image)}" />`],
+    [/<meta name="twitter:card" content="[^"]*"\s*\/>/i, '<meta name="twitter:card" content="summary_large_image" />'],
+    [/<meta name="twitter:title" content="[^"]*"\s*\/>/i, `<meta name="twitter:title" content="${escapeHtml(title)}" />`],
+    [/<meta name="twitter:description" content="[^"]*"\s*\/>/i, `<meta name="twitter:description" content="${escapeHtml(description)}" />`],
+    [/<meta name="twitter:image" content="[^"]*"\s*\/>/i, `<meta name="twitter:image" content="${escapeHtml(image)}" />`],
     [/<link rel="canonical" href="[^"]*"\s*\/>/i, `<link rel="canonical" href="${escapeHtml(canonical)}" />`]
   ];
   for (const [regex, replacement] of tags) {
@@ -177,10 +181,14 @@ export async function onRequest({ request, params, env }) {
       applicationCategory: safeText(app.category, "Application", 120),
       softwareVersion: safeText(app.currentVersion, "", 80) || undefined,
       author: { "@type": "Organization", name: safeText(app.developer, "AppsMart Technology", 160) },
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+      offers: (!app.price || String(app.price).toLowerCase().includes("gratis") || String(app.price) === "0")
+        ? { "@type": "Offer", price: "0", priceCurrency: "USD" }
+        : undefined
     };
     const html = updateMeta(template, { title, description, canonical, image, schema })
-      .replace('<div id="root"></div>', `<div id="root">${appContent(app)}</div>`);
+      .replace(/<!--APPSEM_PRERENDER_START-->[\\s\\S]*?<!--APPSEM_PRERENDER_END-->/,
+        `<!--APPSEM_PRERENDER_START-->${appContent(app)}<!--APPSEM_PRERENDER_END-->`)
+      .replace('<div id="root"></div>', `<div id="root"><!--APPSEM_PRERENDER_START-->${appContent(app)}<!--APPSEM_PRERENDER_END--></div>`);
     return htmlResponse(html, 200, request.method, CACHE_CONTROL);
   } catch (error) {
     console.error("App detail rendering unavailable:", error?.message || "unknown error");
