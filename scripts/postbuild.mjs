@@ -137,18 +137,18 @@ function replaceOrInsert(html, regex, replacement) {
 function replaceMeta(html, { title, description, url, image, type = "website", schema, noindex = false }) {
   let output = html.replace(/<title>.*?<\/title>/s, `<title>${escapeHtml(title)}</title>`);
   const meta = [
-    [/\<meta name="description" content="[^"]*"\s*\/\>/, `<meta name="description" content="${escapeHtml(description)}" />`],
-    [/\<meta name="robots" content="[^"]*"\s*\/\>/, `<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />`],
-    [/\<meta property="og:type" content="[^"]*"\s*\/\>/, `<meta property="og:type" content="${escapeHtml(type)}" />`],
-    [/\<meta property="og:title" content="[^"]*"\s*\/\>/, `<meta property="og:title" content="${escapeHtml(title)}" />`],
-    [/\<meta property="og:description" content="[^"]*"\s*\/\>/, `<meta property="og:description" content="${escapeHtml(description)}" />`],
-    [/\<meta property="og:url" content="[^"]*"\s*\/\>/, `<meta property="og:url" content="${escapeHtml(url)}" />`],
-    [/\<meta property="og:image" content="[^"]*"\s*\/\>/, `<meta property="og:image" content="${escapeHtml(image)}" />`],
-    [/\<meta name="twitter:card" content="[^"]*"\s*\/\>/, `<meta name="twitter:card" content="summary_large_image" />`],
-    [/\<meta name="twitter:title" content="[^"]*"\s*\/\>/, `<meta name="twitter:title" content="${escapeHtml(title)}" />`],
-    [/\<meta name="twitter:description" content="[^"]*"\s*\/\>/, `<meta name="twitter:description" content="${escapeHtml(description)}" />`],
-    [/\<meta name="twitter:image" content="[^"]*"\s*\/\>/, `<meta name="twitter:image" content="${escapeHtml(image)}" />`],
-    [/\<link rel="canonical" href="[^"]*"\s*\/\>/, `<link rel="canonical" href="${escapeHtml(url)}" />`]
+    [/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`],
+    [/<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />`],
+    [/<meta property="og:type" content="[^"]*"\s*\/>/, `<meta property="og:type" content="${escapeHtml(type)}" />`],
+    [/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(title)}" />`],
+    [/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeHtml(description)}" />`],
+    [/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${escapeHtml(url)}" />`],
+    [/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${escapeHtml(image)}" />`],
+    [/<meta name="twitter:card" content="[^"]*"\s*\/>/, `<meta name="twitter:card" content="summary_large_image" />`],
+    [/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(title)}" />`],
+    [/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(description)}" />`],
+    [/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${escapeHtml(image)}" />`],
+    [/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${escapeHtml(url)}" />`]
   ];
   for (const [regex, replacement] of meta) output = replaceOrInsert(output, regex, replacement);
   if (schema) {
