@@ -68,7 +68,7 @@ async function findPublishedApp(slug) {
         limit: 1
       }
     }),
-    signal: AbortSignal.timeout(8000)
+    signal: AbortSignal.timeout(15000)
   });
   if (!response.ok) throw new Error(`Firestore app lookup failed: ${response.status}`);
   const result = await response.json();
