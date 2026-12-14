@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { onRequest } from "../functions/app/[slug].js";
 
-const shell = \`<!doctype html><html lang="es"><head>
+const shell = `<!doctype html><html lang="es"><head>
 <title>Appsem Store</title>
 <meta name="description" content="default" />
 <meta name="robots" content="index, follow" />
@@ -12,7 +12,7 @@ const shell = \`<!doctype html><html lang="es"><head>
 <meta property="og:url" content="https://appsem-store.pages.dev/" />
 <meta property="og:image" content="https://appsem-store.pages.dev/icon.png" />
 <link rel="canonical" href="https://appsem-store.pages.dev/" />
-</head><body><div id="root"><!--APPSEM_PRERENDER_START--><main><h1>HOME_STALE</h1></main><!--APPSEM_PRERENDER_END--></div><script type="module" src="/assets/main.js"></script></body></html>\`;
+</head><body><div id="root"><!--APPSEM_PRERENDER_START--><main><h1>HOME_STALE</h1></main><!--APPSEM_PRERENDER_END--></div><script type="module" src="/assets/main.js"></script></body></html>`;
 
 function publishedApp() {
   return {
