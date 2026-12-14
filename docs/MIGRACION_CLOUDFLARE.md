@@ -12,8 +12,8 @@ Estado actual (12/11/2026): **Cloudflare Pages en producción, métricas protegi
 - Nombre: `appsem-store`.
 - Build: `npm run build`; salida `dist`; repositorio GitHub en `main`.
 - Variables: `PUBLIC_SITE_ORIGIN=https://<dominio-publico-final>` y `VITE_PUBLIC_SITE_ORIGIN=https://<dominio-publico-final>` (iguales, sin barra final).
-- El postbuild genera páginas SEO, sitemap y service worker; ahora admite catálogo vacío sin bloquear el despliegue.
-- Antes del corte comprobar el prerender `/app/<slug>`, páginas legales, PWA, sitemap, metadatos y encabezados de seguridad.
+- El postbuild genera HTML SEO inicial para la portada, fichas y páginas institucionales, además del service worker. El sitemap se sirve dinámicamente desde Firestore mediante Pages Function y refleja altas/bajas de apps publicadas sin recompilar.
+- Antes del corte comprobar el prerender `/app/<slug>`, la función dinámica `/app/<slug>` para apps recién publicadas, páginas legales, PWA, `/sitemap.xml`, metadatos y encabezados de seguridad.
 
 ## Bloqueo de API de métricas
 `api/interaction.js` es una función **Vercel** con API de Node (`req, res`) y depende de `firebase-admin`. **No funciona automáticamente en Cloudflare Pages/Workers**. Antes de migrar producción:
