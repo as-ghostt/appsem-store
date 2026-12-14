@@ -17,7 +17,7 @@ Página pública profesional para Appsem Store, hecha con React + Vite + Firebas
 - Páginas legales: aviso legal, privacidad, cookies, términos y seguridad.
 - Aviso de cookies con consentimiento previo: Firebase Analytics solo se carga si el usuario lo acepta.
 - Documentos legales estáticos por aplicación para poder enlazarlos desde Google Play.
-- Despliegue en Cloudflare Pages con rutas SEO prerenderizadas y Pages Functions.
+- Despliegue en Cloudflare Pages con prerenderizado SEO, sitemap dinámico desde Firestore y Pages Functions para fichas publicadas.
 
 ## Comandos
 
@@ -31,6 +31,17 @@ Para producción:
 ```bash
 npm run build
 ```
+
+## SEO dinámico y publicación de aplicaciones
+
+- `/sitemap.xml` se genera en tiempo de solicitud desde Firestore: incluye solo documentos de `apps` con `status: "published"` y un `slug` válido. No requiere recompilar la tienda al publicar o retirar una app.
+- El sitemap se mantiene en caché de borde durante 60 segundos; los cambios de publicación se reflejan automáticamente después de ese intervalo.
+- `functions/app/[slug].js` sirve fichas SEO para cualquier app publicada, incluso si se creó después del último despliegue. Comprueba el estado en Firestore, entrega metadatos canónicos, Open Graph, Twitter Cards y datos estructurados `SoftwareApplication`, y devuelve HTTP 404 con `noindex` para apps no publicadas o inexistentes.
+- `scripts/postbuild.mjs` genera contenido HTML inicial para la portada, las fichas existentes y las páginas institucionales. No genera un sitemap estático ni un `404.html` raíz que bloquee el fallback de rutas nuevas.
+- `public/_routes.json` limita las invocaciones de Pages Functions a `/api/*`, `/sitemap.xml` y `/app/*`; el resto del sitio se sirve como contenido estático.
+- `public/robots.txt` declara el sitemap en `https://appsem-store.pages.dev/sitemap.xml`.
+
+La publicación en Firestore es el origen de verdad: cambiar una app a `published` la incorpora al sitemap y habilita su ficha; cambiarla a otro estado la excluye y su ficha devuelve 404. La caché del sitemap y de las fichas puede tardar hasta 60 segundos en reflejar cambios.
 
 ## Documentación legal
 
