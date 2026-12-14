@@ -1,6 +1,6 @@
 const PROJECT_ID = "webs-8b1bf";
 const DEFAULT_SITE_URL = "https://appsem-store.pages.dev";
-const CACHE_CONTROL = "public, max-age=0, s-maxage=60, stale-while-revalidate=300, stale-if-error=86400";
+const CACHE_CONTROL = "public, max-age=0, s-maxage=60, stale-if-error=86400";
 
 const STATIC_ROUTES = [
   ["/", "1.0"],
