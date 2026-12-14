@@ -145,6 +145,9 @@ function replaceMeta(html, { title, description, url, image, type = "website", s
     [/\<meta property="og:url" content="[^"]*"\s*\/\>/, `<meta property="og:url" content="${escapeHtml(url)}" />`],
     [/\<meta property="og:image" content="[^"]*"\s*\/\>/, `<meta property="og:image" content="${escapeHtml(image)}" />`],
     [/\<meta name="twitter:card" content="[^"]*"\s*\/\>/, `<meta name="twitter:card" content="summary_large_image" />`],
+    [/\<meta name="twitter:title" content="[^"]*"\s*\/\>/, `<meta name="twitter:title" content="${escapeHtml(title)}" />`],
+    [/\<meta name="twitter:description" content="[^"]*"\s*\/\>/, `<meta name="twitter:description" content="${escapeHtml(description)}" />`],
+    [/\<meta name="twitter:image" content="[^"]*"\s*\/\>/, `<meta name="twitter:image" content="${escapeHtml(image)}" />`],
     [/\<link rel="canonical" href="[^"]*"\s*\/\>/, `<link rel="canonical" href="${escapeHtml(url)}" />`]
   ];
   for (const [regex, replacement] of meta) output = replaceOrInsert(output, regex, replacement);
@@ -156,7 +159,8 @@ function replaceMeta(html, { title, description, url, image, type = "website", s
 }
 
 function withRootContent(html, content) {
-  return html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+  return html.replace('<div id="root"></div>',
+    `<div id="root"><!--APPSEM_PRERENDER_START-->${content}<!--APPSEM_PRERENDER_END--></div>`);
 }
 
 function appHtml(template, app) {
@@ -175,7 +179,9 @@ function appHtml(template, app) {
     applicationCategory: safeText(app.category, "Application", 120),
     softwareVersion: safeText(app.currentVersion, "", 80) || undefined,
     author: { "@type": "Organization", name: safeText(app.developer, "AppsMart Technology", 160) },
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+    offers: (!app.price || String(app.price).toLowerCase().includes("gratis") || String(app.price) === "0")
+      ? { "@type": "Offer", price: "0", priceCurrency: "USD" }
+      : undefined
   };
   const screenshots = Array.isArray(app.screenshots)
     ? app.screenshots.slice(0, 8).map(safeImage)
