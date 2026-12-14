@@ -186,7 +186,7 @@ export async function onRequest({ request, params, env }) {
         : undefined
     };
     const html = updateMeta(template, { title, description, canonical, image, schema })
-      .replace(/<!--APPSEM_PRERENDER_START-->[\\s\\S]*?<!--APPSEM_PRERENDER_END-->/,
+      .replace(/<!--APPSEM_PRERENDER_START-->[\s\S]*?<!--APPSEM_PRERENDER_END-->/,
         `<!--APPSEM_PRERENDER_START-->${appContent(app)}<!--APPSEM_PRERENDER_END-->`)
       .replace('<div id="root"></div>', `<div id="root"><!--APPSEM_PRERENDER_START-->${appContent(app)}<!--APPSEM_PRERENDER_END--></div>`);
     return htmlResponse(html, 200, request.method, CACHE_CONTROL);
