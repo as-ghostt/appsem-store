@@ -12,7 +12,7 @@ const shell = \`<!doctype html><html lang="es"><head>
 <meta property="og:url" content="https://appsem-store.pages.dev/" />
 <meta property="og:image" content="https://appsem-store.pages.dev/icon.png" />
 <link rel="canonical" href="https://appsem-store.pages.dev/" />
-</head><body><div id="root"></div><script type="module" src="/assets/main.js"></script></body></html>\`;
+</head><body><div id="root"><!--APPSEM_PRERENDER_START--><main><h1>HOME_STALE</h1></main><!--APPSEM_PRERENDER_END--></div><script type="module" src="/assets/main.js"></script></body></html>\`;
 
 function publishedApp() {
   return {
@@ -52,6 +52,7 @@ test("newly published app route returns SEO metadata and server-rendered content
     assert.equal(response.status, 200);
     assert.match(html, /<title>Nueva aplicación \| Appsem Store<\/title>/);
     assert.match(html, /<h1>Nueva aplicación<\/h1>/);
+    assert.doesNotMatch(html, /HOME_STALE/);
     assert.match(html, /Descripción pública de prueba/);
     assert.match(html, /rel="canonical" href="https:\/\/appsem-store\.pages\.dev\/app\/nueva-aplicacion"/);
     assert.match(html, /SoftwareApplication/);
