@@ -67,11 +67,11 @@ export function buildSitemap({ apps, siteUrl = DEFAULT_SITE_URL, today = new Dat
     });
   }
 
-  return \`<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n\${urls.map(({ loc, priority, lastmod }) => \`  <url>\\n    <loc>\${escapeXml(loc)}</loc>\\n    <lastmod>\${escapeXml(lastmod)}</lastmod>\\n    <changefreq>weekly</changefreq>\\n    <priority>\${priority}</priority>\\n  </url>\`).join("\\n")}\\n</urlset>\\n\`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(({ loc, priority, lastmod }) => `  <url>\n    <loc>${escapeXml(loc)}</loc>\n    <lastmod>${escapeXml(lastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`).join("\n")}\n</urlset>\n`;
 }
 
 export async function fetchPublishedApps(fetchImpl = fetch) {
-  const endpoint = \`https://firestore.googleapis.com/v1/projects/\${PROJECT_ID}/databases/(default)/documents:runQuery\`;
+  const endpoint = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents:runQuery`;
   const response = await fetchImpl(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -91,7 +91,7 @@ export async function fetchPublishedApps(fetchImpl = fetch) {
     signal: AbortSignal.timeout(8000)
   });
 
-  if (!response.ok) throw new Error(\`Firestore sitemap query failed: \${response.status}\`);
+  if (!response.ok) throw new Error(`Firestore sitemap query failed: ${response.status}`);
   const payload = await response.json();
   if (!Array.isArray(payload)) throw new Error("Firestore returned an invalid sitemap response.");
 
