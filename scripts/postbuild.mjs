@@ -130,6 +130,27 @@ async function fetchPublishedApps() {
     );
 }
 
+
+function escapeXml(value = "") {
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+}
+
+function sitemapXml(apps) {
+  const today = new Date().toISOString().slice(0, 10);
+  const routes = [
+    ["/", "1.0"], ["/about", "0.6"], ["/contact", "0.6"],
+    ["/privacy", "0.5"], ["/cookies", "0.5"], ["/terms", "0.5"],
+    ["/aviso-legal", "0.4"], ["/seguridad", "0.4"],
+    ...apps.map((app) => ["/app/" + app.slug, "0.8"])
+  ];
+  const entries = routes.map(([path, priority]) => {
+    const loc = path === "/" ? SITE_URL + "/" : SITE_URL + path;
+    return `  <url><loc>${escapeXml(loc)}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+  }).join("\\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${entries}\\n</urlset>\\n`;
+}
+
 function replaceOrInsert(html, regex, replacement) {
   return regex.test(html) ? html.replace(regex, replacement) : html.replace("</head>", `  ${replacement}\n</head>`);
 }
@@ -271,6 +292,7 @@ async function main() {
     if (path !== "/") await writeRoute(path, staticHtml(template, path, meta));
   }
   for (const app of apps) await writeRoute(`/app/${app.slug}`, appHtml(template, app));
+  await writeFile(join(DIST, "sitemap.xml"), sitemapXml(apps), "utf8");
 
   // No se genera un 404.html raíz: en Pages bloquearía el fallback SPA
   // para aplicaciones que se publiquen después del último build.
