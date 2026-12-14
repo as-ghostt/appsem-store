@@ -102,12 +102,13 @@ export async function fetchPublishedApps(fetchImpl = fetch) {
       const fields = document.fields || {};
       return {
         slug: readField(fields.slug),
+        status: readField(fields.status),
         lastVersionDate: readField(fields.lastVersionDate),
         contentUpdatedAt: readField(fields.contentUpdatedAt),
         updatedAt: readField(fields.updatedAt)
       };
     })
-    .filter((app) => typeof app.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(app.slug));
+    .filter((app) => app.status === "published" && typeof app.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(app.slug));
 }
 
 function xmlResponse(body, status = 200, method = "GET") {
