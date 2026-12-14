@@ -7,7 +7,7 @@ if (process.env.CF_PAGES === "1" && !process.env.PUBLIC_SITE_ORIGIN) {
 }
 const PROJECT_ID = "webs-8b1bf";
 const DIST = "dist";
-const DEFAULT_IMAGE = \`${SITE_URL}/images/web/appsem-store-icon-512.png\`;
+const DEFAULT_IMAGE = `${SITE_URL}/images/web/appsem-store-icon-512.png`;
 
 const STATIC_ROUTES = {
   "/": {
@@ -93,7 +93,7 @@ function parseDocument(document) {
 }
 
 async function fetchPublishedApps() {
-  const endpoint = \`https://firestore.googleapis.com/v1/projects/\${PROJECT_ID}/databases/(default)/documents:runQuery\`;
+  const endpoint = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents:runQuery`;
   const response = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -114,7 +114,7 @@ async function fetchPublishedApps() {
 
   if (!response.ok) {
     const detail = await response.text();
-    throw new Error(\`Firestore respondió \${response.status}: \${detail.slice(0, 300)}\`);
+    throw new Error(`Firestore respondió ${response.status}: ${detail.slice(0, 300)}`);
   }
 
   const payload = await response.json();
@@ -131,38 +131,38 @@ async function fetchPublishedApps() {
 }
 
 function replaceOrInsert(html, regex, replacement) {
-  return regex.test(html) ? html.replace(regex, replacement) : html.replace("</head>", \`  \${replacement}\\n</head>\`);
+  return regex.test(html) ? html.replace(regex, replacement) : html.replace("</head>", `  ${replacement}\n</head>`);
 }
 
 function replaceMeta(html, { title, description, url, image, type = "website", schema, noindex = false }) {
-  let output = html.replace(/<title>.*?<\\/title>/s, \`<title>\${escapeHtml(title)}</title>\`);
+  let output = html.replace(/<title>.*?<\/title>/s, `<title>${escapeHtml(title)}</title>`);
   const meta = [
-    [/\<meta name="description" content="[^"]*"\\s*\/\>/, \`<meta name="description" content="\${escapeHtml(description)}" />\`],
-    [/\<meta name="robots" content="[^"]*"\\s*\/\>/, \`<meta name="robots" content="\${noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />\`],
-    [/\<meta property="og:type" content="[^"]*"\\s*\/\>/, \`<meta property="og:type" content="\${escapeHtml(type)}" />\`],
-    [/\<meta property="og:title" content="[^"]*"\\s*\/\>/, \`<meta property="og:title" content="\${escapeHtml(title)}" />\`],
-    [/\<meta property="og:description" content="[^"]*"\\s*\/\>/, \`<meta property="og:description" content="\${escapeHtml(description)}" />\`],
-    [/\<meta property="og:url" content="[^"]*"\\s*\/\>/, \`<meta property="og:url" content="\${escapeHtml(url)}" />\`],
-    [/\<meta property="og:image" content="[^"]*"\\s*\/\>/, \`<meta property="og:image" content="\${escapeHtml(image)}" />\`],
-    [/\<meta name="twitter:card" content="[^"]*"\\s*\/\>/, \`<meta name="twitter:card" content="summary_large_image" />\`],
-    [/\<link rel="canonical" href="[^"]*"\\s*\/\>/, \`<link rel="canonical" href="\${escapeHtml(url)}" />\`]
+    [/\<meta name="description" content="[^"]*"\s*\/\>/, `<meta name="description" content="${escapeHtml(description)}" />`],
+    [/\<meta name="robots" content="[^"]*"\s*\/\>/, `<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />`],
+    [/\<meta property="og:type" content="[^"]*"\s*\/\>/, `<meta property="og:type" content="${escapeHtml(type)}" />`],
+    [/\<meta property="og:title" content="[^"]*"\s*\/\>/, `<meta property="og:title" content="${escapeHtml(title)}" />`],
+    [/\<meta property="og:description" content="[^"]*"\s*\/\>/, `<meta property="og:description" content="${escapeHtml(description)}" />`],
+    [/\<meta property="og:url" content="[^"]*"\s*\/\>/, `<meta property="og:url" content="${escapeHtml(url)}" />`],
+    [/\<meta property="og:image" content="[^"]*"\s*\/\>/, `<meta property="og:image" content="${escapeHtml(image)}" />`],
+    [/\<meta name="twitter:card" content="[^"]*"\s*\/\>/, `<meta name="twitter:card" content="summary_large_image" />`],
+    [/\<link rel="canonical" href="[^"]*"\s*\/\>/, `<link rel="canonical" href="${escapeHtml(url)}" />`]
   ];
   for (const [regex, replacement] of meta) output = replaceOrInsert(output, regex, replacement);
   if (schema) {
     output = output.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
-    output = output.replace("</head>", \`<script type="application/ld+json">\${JSON.stringify(schema).replaceAll("<", "\\\\u003c")}</script>\\n</head>\`);
+    output = output.replace("</head>", `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>\n</head>`);
   }
   return output;
 }
 
 function withRootContent(html, content) {
-  return html.replace('<div id="root"></div>', \`<div id="root">\${content}</div>\`);
+  return html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
 }
 
 function appHtml(template, app) {
-  const title = \`\${safeText(app.title, "Aplicación")} | Appsem Store\`;
-  const description = safeText(app.seoDescription || app.shortDescription || app.fullDescription, \`Descubre \${app.title} en Appsem Store.\`);
-  const url = \`\${SITE_URL}/app/\${app.slug}\`;
+  const title = `${safeText(app.title, "Aplicación")} | Appsem Store`;
+  const description = safeText(app.seoDescription || app.shortDescription || app.fullDescription, `Descubre ${app.title} en Appsem Store.`);
+  const url = `${SITE_URL}/app/${app.slug}`;
   const image = safeImage(app.bannerUrl || app.iconUrl);
   const schema = {
     "@context": "https://schema.org",
@@ -180,44 +180,44 @@ function appHtml(template, app) {
   const screenshots = Array.isArray(app.screenshots)
     ? app.screenshots.slice(0, 8).map(safeImage)
     : [];
-  const content = \`
+  const content = `
     <main id="contenido" class="container page-pad" aria-label="Ficha de aplicación">
       <article>
         <header>
-          <img src="\${escapeHtml(safeImage(app.iconUrl || image))}" alt="Icono de \${escapeHtml(app.title)}" width="112" height="112" />
-          <h1>\${escapeHtml(app.title)}</h1>
-          <p>\${escapeHtml(description)}</p>
+          <img src="${escapeHtml(safeImage(app.iconUrl || image))}" alt="Icono de ${escapeHtml(app.title)}" width="112" height="112" />
+          <h1>${escapeHtml(app.title)}</h1>
+          <p>${escapeHtml(description)}</p>
         </header>
         <section aria-labelledby="app-info-title">
           <h2 id="app-info-title">Información de la aplicación</h2>
           <dl>
-            <div><dt>Desarrollador</dt><dd>\${escapeHtml(safeText(app.developer, "AppsMart Technology"))}</dd></div>
-            <div><dt>Categoría</dt><dd>\${escapeHtml(safeText(app.category, "Aplicación"))}</dd></div>
-            <div><dt>Sistema operativo</dt><dd>\${escapeHtml(safeText(app.operatingSystem, "Android"))}</dd></div>
-            <div><dt>Versión</dt><dd>\${escapeHtml(safeText(app.currentVersion, "No especificada"))}</dd></div>
-            <div><dt>Tamaño</dt><dd>\${escapeHtml(safeText(app.appSize, "No especificado"))}</dd></div>
+            <div><dt>Desarrollador</dt><dd>${escapeHtml(safeText(app.developer, "AppsMart Technology"))}</dd></div>
+            <div><dt>Categoría</dt><dd>${escapeHtml(safeText(app.category, "Aplicación"))}</dd></div>
+            <div><dt>Sistema operativo</dt><dd>${escapeHtml(safeText(app.operatingSystem, "Android"))}</dd></div>
+            <div><dt>Versión</dt><dd>${escapeHtml(safeText(app.currentVersion, "No especificada"))}</dd></div>
+            <div><dt>Tamaño</dt><dd>${escapeHtml(safeText(app.appSize, "No especificado"))}</dd></div>
           </dl>
         </section>
-        \${app.fullDescription ? \`<section><h2>Acerca de \${escapeHtml(app.title)}</h2><p>\${escapeHtml(safeText(app.fullDescription))}</p></section>\` : ""}
-        \${screenshots.length ? \`<section aria-label="Capturas de pantalla"><h2>Capturas de pantalla</h2>\${screenshots.map((src, index) => \`<img src="\${escapeHtml(src)}" alt="Captura \${index + 1} de \${escapeHtml(app.title)}" loading="lazy" />\`).join("")}</section>\` : ""}
+        ${app.fullDescription ? `<section><h2>Acerca de ${escapeHtml(app.title)}</h2><p>${escapeHtml(safeText(app.fullDescription))}</p></section>` : ""}
+        ${screenshots.length ? `<section aria-label="Capturas de pantalla"><h2>Capturas de pantalla</h2>${screenshots.map((src, index) => `<img src="${escapeHtml(src)}" alt="Captura ${index + 1} de ${escapeHtml(app.title)}" loading="lazy" />`).join("")}</section>` : ""}
         <p><a href="/">Volver a Appsem Store</a></p>
       </article>
-    </main>\`;
+    </main>`;
   return withRootContent(replaceMeta(template, { title, description, url, image, type: "product", schema }), content);
 }
 
 function homeHtml(template, apps) {
   const meta = STATIC_ROUTES["/"];
   const cards = apps.map((app) => {
-    const description = safeText(app.seoDescription || app.shortDescription || app.fullDescription, \`Descubre \${app.title}.\`, 300);
-    return \`<article><a href="/app/\${escapeHtml(app.slug)}"><img src="\${escapeHtml(safeImage(app.iconUrl))}" alt="" width="72" height="72" loading="lazy" /><h2>\${escapeHtml(app.title)}</h2></a><p>\${escapeHtml(description)}</p></article>\`;
+    const description = safeText(app.seoDescription || app.shortDescription || app.fullDescription, `Descubre ${app.title}.`, 300);
+    return `<article><a href="/app/${escapeHtml(app.slug)}"><img src="${escapeHtml(safeImage(app.iconUrl))}" alt="" width="72" height="72" loading="lazy" /><h2>${escapeHtml(app.title)}</h2></a><p>${escapeHtml(description)}</p></article>`;
   }).join("");
-  const content = \`
+  const content = `
     <main id="contenido" class="container page-pad">
       <h1>Appsem Store</h1>
-      <p>\${escapeHtml(meta.description)}</p>
-      <section aria-label="Aplicaciones publicadas"><h2>Aplicaciones disponibles</h2>\${cards || "<p>Próximamente encontrarás nuevas aplicaciones.</p>"}</section>
-    </main>\`;
+      <p>${escapeHtml(meta.description)}</p>
+      <section aria-label="Aplicaciones publicadas"><h2>Aplicaciones disponibles</h2>${cards || "<p>Próximamente encontrarás nuevas aplicaciones.</p>"}</section>
+    </main>`;
   return withRootContent(replaceMeta(template, {
     title: meta.title,
     description: meta.description,
@@ -227,17 +227,17 @@ function homeHtml(template, apps) {
 }
 
 function staticHtml(template, path, meta) {
-  const heading = meta.title.replace(/\\s*\\|\\s*Appsem Store$/, "");
-  const content = \`
+  const heading = meta.title.replace(/\s*\|\s*Appsem Store$/, "");
+  const content = `
     <main id="contenido" class="container page-pad">
-      <h1>\${escapeHtml(heading)}</h1>
-      <p>\${escapeHtml(meta.description)}</p>
+      <h1>${escapeHtml(heading)}</h1>
+      <p>${escapeHtml(meta.description)}</p>
       <p><a href="/">Volver a Appsem Store</a></p>
-    </main>\`;
+    </main>`;
   return withRootContent(replaceMeta(template, {
     title: meta.title,
     description: meta.description,
-    url: \`\${SITE_URL}\${path}\`,
+    url: `${SITE_URL}${path}`,
     image: DEFAULT_IMAGE
   }), content);
 }
@@ -264,14 +264,14 @@ async function main() {
   for (const [path, meta] of Object.entries(STATIC_ROUTES)) {
     if (path !== "/") await writeRoute(path, staticHtml(template, path, meta));
   }
-  for (const app of apps) await writeRoute(\`/app/\${app.slug}\`, appHtml(template, app));
+  for (const app of apps) await writeRoute(`/app/${app.slug}`, appHtml(template, app));
 
   // No se genera un 404.html raíz: en Pages bloquearía el fallback SPA
   // para aplicaciones que se publiquen después del último build.
   await rm(join(DIST, "404.html"), { force: true });
   await versionServiceWorker();
 
-  process.stdout.write(\`Prerender completado: \${apps.length} fichas de apps y \${Object.keys(STATIC_ROUTES).length} rutas institucionales. El sitemap se sirve dinámicamente desde Firestore.\\n\`);
+  process.stdout.write(`Prerender completado: ${apps.length} fichas de apps y ${Object.keys(STATIC_ROUTES).length} rutas institucionales. El sitemap se sirve dinámicamente desde Firestore.\n`);
 }
 
 main().catch((error) => {
