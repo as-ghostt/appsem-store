@@ -49,7 +49,7 @@ function siteUrl(env) {
 }
 
 async function findPublishedApp(slug) {
-  const endpoint = \`https://firestore.googleapis.com/v1/projects/\${PROJECT_ID}/databases/(default)/documents:runQuery\`;
+  const endpoint = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents:runQuery`;
   const response = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -70,36 +70,36 @@ async function findPublishedApp(slug) {
     }),
     signal: AbortSignal.timeout(8000)
   });
-  if (!response.ok) throw new Error(\`Firestore app lookup failed: \${response.status}\`);
+  if (!response.ok) throw new Error(`Firestore app lookup failed: ${response.status}`);
   const result = await response.json();
   return Array.isArray(result) ? parseApp(result.find((item) => item.document)?.document || {}) : null;
 }
 
 function updateMeta(html, { title, description, canonical, image, robots = "index, follow, max-image-preview:large", schema }) {
-  let output = html.replace(/<title>[\s\S]*?<\/title>/i, \`<title>\${escapeHtml(title)}</title>\`);
+  let output = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   const tags = [
-    [/<meta name="description" content="[^"]*"\\s*\\/>/i, \`<meta name="description" content="\${escapeHtml(description)}" />\`],
-    [/<meta name="robots" content="[^"]*"\\s*\\/>/i, \`<meta name="robots" content="\${robots}" />\`],
-    [/<meta property="og:type" content="[^"]*"\\s*\\/>/i, '<meta property="og:type" content="product" />'],
-    [/<meta property="og:title" content="[^"]*"\\s*\\/>/i, \`<meta property="og:title" content="\${escapeHtml(title)}" />\`],
-    [/<meta property="og:description" content="[^"]*"\\s*\\/>/i, \`<meta property="og:description" content="\${escapeHtml(description)}" />\`],
-    [/<meta property="og:url" content="[^"]*"\\s*\\/>/i, \`<meta property="og:url" content="\${escapeHtml(canonical)}" />\`],
-    [/<meta property="og:image" content="[^"]*"\\s*\\/>/i, \`<meta property="og:image" content="\${escapeHtml(image)}" />\`],
-    [/<link rel="canonical" href="[^"]*"\\s*\\/>/i, \`<link rel="canonical" href="\${escapeHtml(canonical)}" />\`]
+    [/<meta name="description" content="[^"]*"\s*\/>/i, `<meta name="description" content="${escapeHtml(description)}" />`],
+    [/<meta name="robots" content="[^"]*"\s*\/>/i, `<meta name="robots" content="${robots}" />`],
+    [/<meta property="og:type" content="[^"]*"\s*\/>/i, '<meta property="og:type" content="product" />'],
+    [/<meta property="og:title" content="[^"]*"\s*\/>/i, `<meta property="og:title" content="${escapeHtml(title)}" />`],
+    [/<meta property="og:description" content="[^"]*"\s*\/>/i, `<meta property="og:description" content="${escapeHtml(description)}" />`],
+    [/<meta property="og:url" content="[^"]*"\s*\/>/i, `<meta property="og:url" content="${escapeHtml(canonical)}" />`],
+    [/<meta property="og:image" content="[^"]*"\s*\/>/i, `<meta property="og:image" content="${escapeHtml(image)}" />`],
+    [/<link rel="canonical" href="[^"]*"\s*\/>/i, `<link rel="canonical" href="${escapeHtml(canonical)}" />`]
   ];
   for (const [regex, replacement] of tags) {
-    output = regex.test(output) ? output.replace(regex, replacement) : output.replace("</head>", \`\${replacement}\\n</head>\`);
+    output = regex.test(output) ? output.replace(regex, replacement) : output.replace("</head>", `${replacement}\n</head>`);
   }
   if (schema) {
     output = output.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
-    output = output.replace("</head>", \`<script type="application/ld+json">\${JSON.stringify(schema).replaceAll("<", "\\\\u003c")}</script>\\n</head>\`);
+    output = output.replace("</head>", `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>\n</head>`);
   }
   return output;
 }
 
 function appContent(app) {
   const title = safeText(app.title, "Aplicación");
-  const description = safeText(app.seoDescription || app.shortDescription || app.fullDescription, \`Descubre \${title} en Appsem Store.\`);
+  const description = safeText(app.seoDescription || app.shortDescription || app.fullDescription, `Descubre ${title} en Appsem Store.`);
   const icon = safeUrl(app.iconUrl, "");
   const banner = safeUrl(app.bannerUrl, "");
   const screenshots = Array.isArray(app.screenshots)
@@ -112,23 +112,23 @@ function appContent(app) {
     ["Versión", safeText(app.currentVersion, "No especificada", 80)],
     ["Tamaño", safeText(app.appSize, "No especificado", 80)]
   ];
-  return \`
+  return `
     <main id="contenido" class="container page-pad">
       <article>
         <header>
-          \${icon ? \`<img src="\${escapeHtml(icon)}" alt="Icono de \${escapeHtml(title)}" width="112" height="112" />\` : ""}
-          <h1>\${escapeHtml(title)}</h1>
-          <p>\${escapeHtml(description)}</p>
-          \${banner ? \`<img src="\${escapeHtml(banner)}" alt="Imagen de \${escapeHtml(title)}" loading="lazy" />\` : ""}
+          ${icon ? `<img src="${escapeHtml(icon)}" alt="Icono de ${escapeHtml(title)}" width="112" height="112" />` : ""}
+          <h1>${escapeHtml(title)}</h1>
+          <p>${escapeHtml(description)}</p>
+          ${banner ? `<img src="${escapeHtml(banner)}" alt="Imagen de ${escapeHtml(title)}" loading="lazy" />` : ""}
         </header>
         <section><h2>Información de la aplicación</h2><dl>
-          \${details.map(([label, value]) => \`<div><dt>\${escapeHtml(label)}</dt><dd>\${escapeHtml(value)}</dd></div>\`).join("")}
+          ${details.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}
         </dl></section>
-        \${app.fullDescription ? \`<section><h2>Acerca de \${escapeHtml(title)}</h2><p>\${escapeHtml(safeText(app.fullDescription))}</p></section>\` : ""}
-        \${screenshots.length ? \`<section aria-label="Capturas de pantalla"><h2>Capturas de pantalla</h2>\${screenshots.map((src, index) => \`<img src="\${escapeHtml(src)}" alt="Captura \${index + 1} de \${escapeHtml(title)}" loading="lazy" />\`).join("")}</section>\` : ""}
+        ${app.fullDescription ? `<section><h2>Acerca de ${escapeHtml(title)}</h2><p>${escapeHtml(safeText(app.fullDescription))}</p></section>` : ""}
+        ${screenshots.length ? `<section aria-label="Capturas de pantalla"><h2>Capturas de pantalla</h2>${screenshots.map((src, index) => `<img src="${escapeHtml(src)}" alt="Captura ${index + 1} de ${escapeHtml(title)}" loading="lazy" />`).join("")}</section>` : ""}
         <p><a href="/">Volver a Appsem Store</a></p>
       </article>
-    </main>\`;
+    </main>`;
 }
 
 function htmlResponse(body, status, method, cache = "no-store") {
@@ -162,10 +162,10 @@ export async function onRequest({ request, params, env }) {
     if (!asset.ok) throw new Error("Could not load the Appsem Store HTML shell.");
     const template = await asset.text();
     const origin = siteUrl(env);
-    const title = \`\${safeText(app.title, "Aplicación")} | Appsem Store\`;
-    const description = safeText(app.seoDescription || app.shortDescription || app.fullDescription, \`Descubre \${app.title} en Appsem Store.\`);
-    const canonical = \`\${origin}/app/\${slug}\`;
-    const image = safeUrl(app.bannerUrl || app.iconUrl, \`\${origin}/images/web/appsem-store-icon-512.png\`);
+    const title = `${safeText(app.title, "Aplicación")} | Appsem Store`;
+    const description = safeText(app.seoDescription || app.shortDescription || app.fullDescription, `Descubre ${app.title} en Appsem Store.`);
+    const canonical = `${origin}/app/${slug}`;
+    const image = safeUrl(app.bannerUrl || app.iconUrl, `${origin}/images/web/appsem-store-icon-512.png`);
     const schema = {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
@@ -180,7 +180,7 @@ export async function onRequest({ request, params, env }) {
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
     };
     const html = updateMeta(template, { title, description, canonical, image, schema })
-      .replace('<div id="root"></div>', \`<div id="root">\${appContent(app)}</div>\`);
+      .replace('<div id="root"></div>', `<div id="root">${appContent(app)}</div>`);
     return htmlResponse(html, 200, request.method, CACHE_CONTROL);
   } catch (error) {
     console.error("App detail rendering unavailable:", error?.message || "unknown error");
