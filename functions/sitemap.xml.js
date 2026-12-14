@@ -88,7 +88,7 @@ export async function fetchPublishedApps(fetchImpl = fetch) {
         limit: 10000
       }
     }),
-    signal: AbortSignal.timeout(8000)
+    signal: AbortSignal.timeout(15000)
   });
 
   if (!response.ok) throw new Error(`Firestore sitemap query failed: ${response.status}`);
@@ -136,7 +136,18 @@ export async function onRequest({ request, env = {} }) {
     const xml = buildSitemap({ apps, siteUrl });
     return xmlResponse(xml, 200, request.method);
   } catch (error) {
-    console.error("Dynamic sitemap unavailable:", error?.message || "unknown error");
+    console.error("Dynamic sitemap unavailable; trying build-time XML fallback:", error?.message || "unknown error");
+    try {
+      const fallback = await env.ASSETS?.fetch(new URL("/sitemap.xml", request.url));
+      if (fallback?.ok) {
+        const xml = await fallback.text();
+        if (xml.startsWith('<?xml') && xml.includes("<urlset")) {
+          return xmlResponse(xml, 200, request.method);
+        }
+      }
+    } catch (fallbackError) {
+      console.error("Static sitemap fallback unavailable:", fallbackError?.message || "unknown error");
+    }
     return new Response("Sitemap temporalmente no disponible.", {
       status: 503,
       headers: {
