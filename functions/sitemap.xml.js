@@ -52,7 +52,7 @@ function resolveSiteUrl(value) {
 
 export function buildSitemap({ apps, siteUrl = DEFAULT_SITE_URL, today = new Date().toISOString().slice(0, 10) }) {
   const urls = STATIC_ROUTES.map(([path, priority]) => ({
-    loc: path === "/" ? siteUrl : siteUrl + path,
+    loc: path === "/" ? siteUrl + "/" : siteUrl + path,
     priority,
     lastmod: today
   }));
