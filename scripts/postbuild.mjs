@@ -147,8 +147,8 @@ function sitemapXml(apps) {
   const entries = routes.map(([path, priority]) => {
     const loc = path === "/" ? SITE_URL + "/" : SITE_URL + path;
     return `  <url><loc>${escapeXml(loc)}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
-  }).join("\\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${entries}\\n</urlset>\\n`;
+  }).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
 
 function replaceOrInsert(html, regex, replacement) {
