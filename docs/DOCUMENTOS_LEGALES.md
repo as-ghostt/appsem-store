@@ -79,6 +79,7 @@ public/apps/<slug>/reporte-seguridad-vulnerabilidades/index.html
 | screenpro | Grabador de pantalla con audio, facecam, controles flotantes y anotaciones | No | Google AdMob (versión con publicidad) | Solo dispositivo (`DCIM/ScreenPro` y preferencias); la publicidad usa Internet | `com.appsmarttechnology.screenpro` |
 | una-palabra | Reto bíblico con progreso, estrellas y diamantes | No | Anuncios | Solo dispositivo | No declarado |
 | verdad-o-reto | Juego para mayores de 18 años con contenido entre amigos | No | AdMob/Firebase | Solo dispositivo | `com.appsmarttechnology.verdadoreto` |
+| lisom-play | Reproductor de música, biblioteca local y escucha en grupo | Sí, opcional (Google/Firebase) | Sin anuncios | Dispositivo, Firebase Authentication y proveedores externos de música/letras/voz | `com.appsmarttechnology.lisomplay` |
 
 ### Verificación de ScreenPro+ contra el proyecto Android
 
