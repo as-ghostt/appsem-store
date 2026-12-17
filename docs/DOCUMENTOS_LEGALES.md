@@ -67,6 +67,7 @@ public/apps/<slug>/reporte-seguridad-vulnerabilidades/index.html
 | screenpro | Sí | Sí | Sí | No aplica (sin cuentas) | Enlace a `/seguridad` |
 | una-palabra | Sí | Sí | Sí | Sí | Sí |
 | verdad-o-reto | Sí | Sí | Sí | No aplica (sin cuentas) | — |
+| lisom-play | Sí | No | No | Sí | No |
 
 ### Qué ofrece cada aplicación y qué declaran sus documentos
 
